@@ -113,6 +113,8 @@ You can also point at OpenAI / Gemini by passing `--model_name gpt-...` or `--mo
 
 ## Data and Pretrained Scene Models
 
+Download dataset from [lost-on-campus-project/lost-on-campus · Datasets at Hugging Face](https://huggingface.co/datasets/lost-on-campus-project/lost-on-campus)
+
 The data and GS models are organized as follows (the default layout, overridable via `--data_root` / `--outputs_root`):
 
 ```
