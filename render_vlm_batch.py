@@ -1088,8 +1088,10 @@ def main():
                         help="Per-scene keypoint subdir under <scene_model_path>/ "
                              "(e.g. 'cases_random/keypoints' or 'keypoint'). "
                              "Ignored when --keypoint_path is set.")
-    parser.add_argument("--api_key", default="xxxx", type=str)
-    parser.add_argument("--base_url", default="http://localhost:8002/v1", type=str)
+    parser.add_argument("--api_key", default=None, type=str,
+                        help="API key. Falls back to OPENAI_API_KEY / GEMINI_API_KEY env vars by provider.")
+    parser.add_argument("--base_url", default=None, type=str,
+                        help="API base URL. Defaults to provider-specific URL (vLLM: http://localhost:8002/v1).")
     parser.add_argument("--model_name", default="Qwen/Qwen3.5-27B", type=str)
     parser.add_argument("--temperature", default=None, type=float)
     parser.add_argument("--no_thought", action="store_true")

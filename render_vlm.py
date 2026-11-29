@@ -1026,8 +1026,10 @@ if __name__ == "__main__":
     parser.add_argument("--history_length", default=100, type=int)
     parser.add_argument("--uid_pth", default="eval/uid_lst.csv", type=str)
     parser.add_argument("--keypoint_path", default="outputs/24_Clark/keypoint", type=str)
-    parser.add_argument("--api_key", default="xxxx", type=str)
-    parser.add_argument("--base_url", default="http://localhost:8002/v1", type=str)
+    parser.add_argument("--api_key", default=None, type=str,
+                        help="API key. Falls back to OPENAI_API_KEY / GEMINI_API_KEY env vars by provider.")
+    parser.add_argument("--base_url", default=None, type=str,
+                        help="API base URL. Defaults to provider-specific URL (vLLM: http://localhost:8002/v1).")
     parser.add_argument("--model_name", default="Qwen/Qwen3-VL-32B-Instruct", type=str)
     parser.add_argument("--temperature", default=None, type=float)
     parser.add_argument("--no_thought", action="store_true", help="Disable the Thought field entirely, output Action only")

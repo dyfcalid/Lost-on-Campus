@@ -1,30 +1,108 @@
-# *Lost on Campus*: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild
+<div align="center">
 
-It is the codebase for our *Lost on Campus* benchmark, which aims to evaluate ESR of Vision-Language Model (VLM) in large-scale real-world outdoor 3D environments reconstructed by 3D Gaussian Splatting. Our benchmark introduces a unified reasoning-action evaluation framework that seamlessly integrates diagnostic QA for isolated reasoning with closed-loop interactive navigation for active reasoning under multimodal instructions.
+<h1><i>Lost on Campus</i>: Evaluating Embodied Spatial Reasoning<br>of Vision-Language Models in the Wild</h1>
 
+<b>NeurIPS 2026 · Evaluations &amp; Datasets Track</b>
 
+<br>
 
-## Table of Contents
+<a href="https://neurips.cc/virtual/2026/loc/atlanta/poster/139093"><img alt="Paper" src="https://img.shields.io/badge/Paper-NeurIPS%202026-6f42c1"></a>
+<a href="https://arxiv.org/pdf/2611.33145"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2611.33145-b31b1b?logo=arxiv&logoColor=white"></a>
+<a href="https://dyfcalid.github.io/Lost-on-Campus"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-1f6feb?logo=github&logoColor=white"></a>
+<a href="https://www.youtube.com/watch?v=VbLLjTL4jtM"><img alt="Video" src="https://img.shields.io/badge/Video-YouTube-ff0000?logo=youtube&logoColor=white"></a>
+<a href="https://huggingface.co/datasets/lost-on-campus-project/lost-on-campus"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-Hugging%20Face-ffcc4d?logo=huggingface&logoColor=white"></a>
 
-- [Repository Layout](#repository-layout)
-- [Installation](#installation)
-- [Data and Pretrained Scene Models](#data-and-pretrained-scene-models)
-- [End-to-End Workflow](#end-to-end-workflow)
-  - [1. Generate Keypoint Pairs](#1-generate-keypoint-pairs)
-  - [2. Run VLM Navigation](#2-run-vlm-navigation)
-  - [3. Post-hoc Pose Optimization](#3-post-hoc-pose-optimization)
-  - [4. Compute Evaluation Metrics](#4-compute-evaluation-metrics)
-- [Visualization Tools](#visualization-tools)
-- [Sub-task Benchmarks](#sub-task-benchmarks)
-- [VLM Configuration and Prompting](#vlm-configuration-and-prompting)
-- [Action Space](#action-space)
+[Zehan Zheng](https://dyfcalid.github.io/)<sup>\*</sup>,
+[Yanyuan Chen](https://openreview.net/profile?id=~Yanyuan_Chen1)<sup>\*</sup>,
+[Deming Li](https://openreview.net/profile?id=~Deming_Li1),
+[Yutao Tang](https://openreview.net/profile?id=~Yutao_Tang1),
+[Jianwen Xie](https://people.stat.ucla.edu/jxie/),
+[Alan Yuille](https://scholar.google.com/citations?user=FJ-huxgAAAAJ&hl=en),
+[Jieneng Chen](https://www.jienengchen.com/),
+[Cheng Peng](https://cpeng93.github.io/)
 
+Johns Hopkins University &nbsp;·&nbsp; University of Virginia &nbsp;·&nbsp; Stanford University &nbsp;·&nbsp; Lambda
 
+<sup>\*</sup>Equal contribution
 
-## Repository Layout
+</div>
 
+<p align="center">
+  <img src="https://dyfcalid.github.io/Lost-on-Campus/assets/framework.png" width="100%" alt="Overview of the Lost on Campus benchmark">
+</p>
+
+## ✨ Overview
+
+**Embodied Spatial Reasoning (ESR)** is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks. Yet existing benchmarks mostly test it on static images or in synthetic indoor scenes, where semantic shortcuts often suffice. ***Lost on Campus*** evaluates ESR in **large-scale, real-world outdoor 3D environments** reconstructed with 3D Gaussian Splatting, through a unified reasoning-action framework:
+
+- 🧭 **Closed-loop interactive navigation** (*reasoning in action*): the VLM acts in photorealistic, continuously navigable campus scenes under multimodal spatial instructions.
+- 🧩 **Diagnostic QA** (*reasoning in isolation*): 6,000 navigation-grounded questions that probe six fundamental ESR capabilities (action grounding, spatial foresight, metric awareness, goal-directed planning, ego-allocentric localization, and spatio-temporal consistency).
+
+Across 8 open- and closed-source VLMs, outdoor ESR remains far from solved. Models often get close to the goal but fail to stop there, and **spatial foresight** and **ego-allocentric localization** stand out as the main bottlenecks.
+
+<details>
+<summary><b>Abstract</b></summary>
+<br>
+
+Embodied Spatial Reasoning (ESR) is central to deploying Vision-Language Models (VLMs) in real-world embodied tasks, yet remains inadequately evaluated. Existing benchmarks primarily assess spatial reasoning in static images or synthetic indoor environments, where semantic shortcuts often suffice, making it difficult to faithfully evaluate spatial reasoning capabilities in the wild. In light of this, we present *Lost on Campus*, a benchmark for evaluating ESR in large-scale real-world outdoor 3D environments reconstructed by 3D Gaussian Splatting. Our benchmark introduces a unified reasoning-action evaluation framework that seamlessly integrates diagnostic QA for isolated reasoning with closed-loop interactive navigation for active reasoning under multimodal instructions. To enable fine-grained diagnosis, we evaluate six capability aspects of ESR: action grounding, spatial foresight, metric awareness, goal-directed planning, ego-allocentric localization, and spatio-temporal consistency. Extensive experiments reveal that: (i) Compared to indoor settings, real-world outdoor environments impose substantially higher demands on spatial reasoning, where existing models exhibit poor performance; (ii) VLMs still struggle with fine-grained visual alignment, with failures in spatial foresight and ego-allocentric localization emerging as primary bottlenecks; (iii) Improving multimodal interaction capabilities and long-term spatial reasoning is crucial for advancing embodied intelligence. These findings highlight that faithful evaluation of ESR demands benchmarks tightly coupling perception, reasoning and action within realistic and continuous environments.
+
+</details>
+
+## 🏙️ Benchmark at a Glance
+
+| 🏫 Outdoor 3DGS scenes | 🎞️ Calibrated frames | 📐 Avg. area per scene | 🧠 ESR capabilities | 🧩 Diagnostic QA pairs | 🤖 VLMs evaluated |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **15** | **50K+** | **12.7K m²** | **6** | **6,000** | **8** |
+
+The scenes (11 buildings and 4 road intersections) are captured with Insta360 X4 cameras and centimeter-accurate RTK GPS for metric scale. They are reconstructed with a modified Octree-GS that adds appearance / transient embeddings and triangle primitives and supports collision detection.
+
+## 📊 Main Results
+
+Closed-loop image-goal navigation (general setting, 1,500 cases) and diagnostic QA accuracy averaged over the six capabilities. **Bold**: best, <ins>underline</ins>: second best.
+
+| Model | SR@2.5 ↑ | SR@5 ↑ | OSR@5 ↑ | SPL@5 ↑ | DTG ↓ | QA Avg. ↑ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| ***Proprietary*** | | | | | | |
+| Gemini-3-Flash | **25.73** | **49.60** | **67.73** | <ins>31.16</ins> | <ins>10.11</ins> | **63.13** |
+| GPT-5-Mini | <ins>11.80</ins> | 30.60 | <ins>49.60</ins> | 24.34 | 13.81 | 53.17 |
+| ***Open-source (~30B)*** | | | | | | |
+| Qwen3.5-27B | 9.93 | 34.07 | 36.47 | **31.91** | **9.48** | <ins>60.82</ins> |
+| Qwen3-VL-32B-Instruct | 6.33 | 28.07 | 32.80 | 24.99 | 11.30 | 51.79 |
+| Gemma-4-31B | 10.67 | <ins>36.20</ins> | 40.67 | 28.05 | 11.21 | 60.74 |
+| ***Open-source (&lt;10B)*** | | | | | | |
+| Qwen3.5-9B | 6.33 | 20.47 | 30.00 | 15.49 | 13.00 | 50.05 |
+| Qwen3-VL-8B-Instruct | 10.67 | 25.53 | 39.13 | 20.78 | 13.81 | 44.38 |
+| InternVL3.5-8B | 5.33 | 13.73 | 48.60 | 8.08 | 17.12 | 41.54 |
+
+<sub>SR / OSR: success / oracle success rate (%) within 2.5 m or 5 m. SPL: success weighted by path length. DTG: final distance to goal (m). Full navigation, per-capability QA and ablation results are on the <a href="https://dyfcalid.github.io/Lost-on-Campus/#benchmark">project page</a>.</sub>
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/dyfcalid/Lost-on-Campus.git && cd Lost-on-Campus
+conda env create -f environment.yml && conda activate loc-bench
+pip install -r requirements.txt
+git clone https://github.com/g-truc/glm.git submodules/diff-surfel-rasterization/third_party/glm
+bash install.sh   # builds the rasterizer and simple-knn CUDA extensions
 ```
-GSWM-VLM-dev/
+
+Then download the scenes, start a VLM server and run the benchmark by following the guides:
+
+| Guide | Contents |
+|---|---|
+| 📦 [Installation](docs/01_installation.md) | Environment, CUDA extensions, VLM backends (vLLM / OpenAI / Gemini) |
+| 🗺️ [Dataset](docs/02_dataset.md) | Downloading the 15 scenes and the expected `data/` / `outputs/` layout |
+| 🧭 [Closed-loop Navigation](docs/03_navigation.md) | Keypoint sampling → VLM rollout → pose optimization → metrics → visualization |
+| 🧩 [Diagnostic QA](docs/04_diagnostic_qa.md) | Collecting and evaluating the six ESR sub-tasks |
+| 🤖 [VLM Agent](docs/05_vlm_agent.md) | Agent configuration, prompting, output schema and action space |
+
+## 🗂️ Repository Structure
+
+<details>
+<summary>Click to expand</summary>
+
+```text
+Lost-on-Campus/
 ├── arguments/                   # ModelParams / PipelineParams / OptimizationParams
 ├── gaussian_renderer/           # GS render wrapper
 ├── scene/                       # GaussianModel, Scene, Camera, COLMAP/dataset readers
@@ -44,12 +122,13 @@ GSWM-VLM-dev/
 │   ├── generate_keypoints_cpu.py    # Sample poses only (no GPU rendering)
 │   ├── visualize_keypoints.py       # Visualize keypoints (init/goal + BEV trajectories)
 │   ├── visualize_reconstruction.py  # BEV visualization of the reconstruction trajectory
-│   ├── collect_subtask_*_samples.py # Sub-task(Q&A) sample collection
-│   ├── eval_subtask_*_vlm.py        # Sub-task(Q&A) VLM evaluation
+│   ├── collect_subtask_*_samples.py # Diagnostic QA sample collection
+│   ├── eval_subtask_*_vlm.py        # Diagnostic QA VLM evaluation
 │   └── eval_vlm_provider.py         # VLM provider / schema utilities
 ├── eval/
 │   ├── cal_metrics.py           # Metrics for a single result directory
 │   └── cal_metrics_batch.py     # Multi-scene / multi-model aggregation
+├── docs/                        # Detailed guides (installation, dataset, navigation, QA, agent)
 ├── render_vlm.py                # Sequential single-case VLM rollout
 ├── render_vlm_batch.py          # Multi-scene + lock-step batched VLM rollout
 ├── pose_opt_batch.py            # Post-hoc pose optimization over all saved cases
@@ -58,366 +137,21 @@ GSWM-VLM-dev/
 └── install.sh                   # Build the two CUDA submodules
 ```
 
+</details>
 
-## Installation
+## 📝 Citation
 
-### 1. Create the Conda environment
+If you find *Lost on Campus* useful for your research, please consider giving this repository a ⭐ and citing our paper:
 
-```bash
-conda env create -f environment.yml
-conda activate loc-bench
-```
-
-### 2. Install pip dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Install GLM dependency
-
-You need to manually install `glm` in the `submodules/diff-surfel-rasterization/third_party` directory. For example, using git clone:
-
-```bash
-cd submodules/diff-surfel-rasterization/third_party
-git clone https://github.com/g-truc/glm.git
-cd ../../../../
-```
-
-### 4. Build and install the CUDA submodules
-
-`install.sh` builds the 2DGS rasterizer and the KNN helper:
-
-```bash
-bash install.sh
-```
-
-which is equivalent to:
-
-```bash
-cd submodules/diff-surfel-rasterization && pip install -e .
-cd ../simple-knn && pip install -e .
-cd ../../
-```
-
-### 5. Start a VLM backend (vLLM example)
-
-By default the code talks to a local vLLM server through the OpenAI-compatible protocol, e.g.:
-
-```bash
-python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-VL-32B-Instruct --host 0.0.0.0 --port 8002 --dtype auto --max-model-len 32768 
-```
-
-You can also point at OpenAI / Gemini by passing `--model_name gpt-...` or `--model_name gemini-...`; `VLMAgent` will auto-detect the provider and switch to the corresponding default base URL (or you can override it explicitly via `--base_url`).
-
-
-## Data and Pretrained Scene Models
-
-Download dataset from [lost-on-campus-project/lost-on-campus · Datasets at Hugging Face](https://huggingface.co/datasets/lost-on-campus-project/lost-on-campus)
-
-The data and GS models are organized as follows (the default layout, overridable via `--data_root` / `--outputs_root`):
-
-```
-data/
-├── 24_Clark/                  # Source scene data (COLMAP / images / ...)
-└── 28_Garland/
-
-outputs/
-├── 24_Clark/                  # Trained outputs (cfg_args, point_cloud/, appearance/, ...)
-│   ├── cfg_args
-│   ├── point_cloud/iteration_*/
-│   └── ...
-└── 28_Garland/
-```
-
-`render_vlm.py` uses `arguments.get_combined_args` to load `outputs/<scene>/cfg_args` and recover the original `ModelParams` / `PipelineParams` used at training time.
-
-
----
-
-## End-to-End Workflow
-
-The example below uses scene `24_Clark`. All commands should be run from the repository root.
-
-### 1. Generate Keypoint Pairs
-
-`scripts/generate_keypoints.py` samples (init, goal) view pairs from the training cameras:
-
-- Filters pairs by Euclidean distance into `[min_distance, max_distance]`.
-- Optional vertical-distance constraints (`--max_vertical_diff` / `--force_same_height`).
-- Optional random horizontal rotation / translation perturbations.
-- Optional farthest-pair / distance-stratified sampling.
-- Renders and saves `front`, `pano`, and `pose.json` for each keypoint, and writes `uid_lst_generated.csv` (two columns: `init_scene, goal_scene`).
-
-```bash
-python scripts/generate_keypoints.py \
-    -s data/24_Clark \
-    -m outputs/24_Clark \
-    --min_distance 5.0 \
-    --max_distance 25.0 \
-    --random_rotation 360.0 \
-    --max_vertical_diff 1.0 \
-    --force_same_height \
-    --distance_uniform_sampling \
-    --distance_bins 20 \
-    --num_pairs 100 \
-    --output_dir outputs/24_Clark/cases_random
-```
-
-Output:
-
-```
-outputs/24_Clark/cases_random/
-├── keypoints/
-│   ├── <uid>/{front.jpg, pano.jpg, pose.json}
-│   └── ...
-├── uid_lst_generated.csv
-└── generation_metadata.json
-```
-
-> If GPU resources are tight or only pose JSONs are required, use `scripts/generate_keypoints_cpu.py` instead.
-
-### 2. Run VLM Navigation
-
-#### 2.1 Single-scene (`render_vlm.py`)
-
-Cases are executed one at a time. Best for prompt debugging or one-off scenes:
-
-```bash
-python render_vlm.py \
-    -s data/24_Clark \
-    -m outputs/24_Clark \
-    --VLM \
-    --pose_opt \
-    --max_steps 100 \
-    --execute_steps -1 \
-    --uid_pth outputs/24_Clark/cases_random/uid_lst_generated.csv \
-    --keypoint_path outputs/24_Clark/cases_random/keypoints \
-    --render_name qwen3_vl_32b/cases_random \
-    --base_url http://localhost:8002/v1 \
-    --model_name Qwen/Qwen3-VL-32B-Instruct \
-    --results_dir results
-```
-
-Key flags:
-
-| Flag | Description |
-|---|---|
-| `--max_steps` | Maximum number of steps per case |
-| `--execute_steps` | Number of actions actually executed per VLM call; `-1` executes the full action list returned by the VLM |
-| `--pose_opt` | Run `PoseOptimizer` at the end of each case (you can also batch this in step 3) |
-| `--no_thought` / `--no_cot` / `--no_principles` / `--no_history` | Ablate the corresponding prompt component |
-| `--render_name` | Output sub-directory name (`outputs/<scene>/<results_dir>/<render_name>/...`) |
-
-Each case produces:
-
-```
-outputs/24_Clark/results/qwen3_vl_32b/cases_random/renders_<init_uid>_<goal_uid>/
-├── trajectory.json          # per-step positions, actions, similarity, VLM call counts, ...
-├── render_log.txt
-├── render_trajectory.mp4
-├── goal_image.jpg / init_image.jpg
-└── map.jpg                  # BEV trajectory map
-```
-
-#### 2.2 Multi-scene batched (`render_vlm_batch.py`)
-
-Each scene's GS model is loaded only once, cases advance lock-step, and VLM requests are dispatched concurrently via a `ThreadPoolExecutor`.
-
-```bash
-python render_vlm_batch.py \
-    --outputs_root outputs \
-    --data_root data \
-    --scenes 24_Clark 28_Garland 30_Gilman \
-    --VLM \
-    --batch_size 8 \
-    --uid_pth cases_random/uid_lst_generated.csv \
-    --keypoint_subdir cases_random/keypoints \
-    --render_name qwen3_vl_32b/cases_random \
-    --max_steps 100 \
-    --base_url http://localhost:8002/v1 \
-    --model_name Qwen/Qwen3-VL-32B-Instruct
-```
-
-`--uid_pth` and `--keypoint_path / --keypoint_subdir` accept any of: an absolute path, a template containing the `{scene}` placeholder, a relative path under `<scene_model_path>/`, or a top-level CSV file.
-
-
-### 3. Post-hoc Pose Optimization
-
-Run differentiable pose optimization over every case that already has a `trajectory.json`:
-
-```bash
-python pose_opt_batch.py \
-    --scenes 24_Clark 28_Garland \
-    --outputs_root outputs \
-    --data_root data \
-    --results_dir results \
-    --render_name qwen3_vl_32b/cases_random \
-    --max_iterations 500 \
-    --max_distance 10.0
-```
-
-For each case, the script writes back `goal_distance_opt`, `final_similarity_opt` (and the optimized final pose) into `trajectory.json`, and produces `final_opt.jpg` and `render_pose_optimization.mp4`.
-
-### 4. Compute Evaluation Metrics
-
-#### 4.1 Single-directory metrics
-
-```bash
-python eval/cal_metrics.py \
-    --traj_json_dir outputs/24_Clark/results/qwen3_vl_32b/cases_random
-```
-
-The script prints (both **before** and **after** pose-opt):
-
-- Average action length, VLM call count, trajectory length.
-- Weighted trajectory length (`traj / d_init_goal`).
-- STL @ 2.5m / 5.0m, OSR @ 2.5m / 5.0m.
-- Progress Rate (`(d_start − d_end) / traj_length`).
-- Mean / min / max final distance to goal and DINO image similarity.
-- A success-rate table bucketed by initial distance.
-
-#### 4.2 Multi-scene / multi-model aggregation
-
-```bash
-python eval/cal_metrics_batch.py \
-    --outputs_root outputs \
-    --scenes 24_Clark 28_Garland \
-    --models qwen3_vl_32b/cases_random \
-    --batch_summary_csv outputs/aggregate/batch_summary.csv \
-    --average_latex_path outputs/aggregate/batch_average.tex
-```
-
-It walks `outputs/<scene>/results*/<model>/<keypoint>/`, then writes `*_before_opt` and `*_after_opt` CSVs and LaTeX tables.
-
----
-
-## Visualization Tools
-
-- **Keypoints + trajectories**
-
-  ```bash
-  python scripts/visualize_keypoints.py \
-      -s data/24_Clark -m outputs/24_Clark \
-      --keypoints_dir outputs/24_Clark/cases_random/keypoints \
-      --csv_path outputs/24_Clark/cases_random/uid_lst_generated.csv \
-      --num_samples 5 --output vis_keypoints.jpg
-  ```
-
-- **Reconstruction camera trajectory (BEV)**
-
-  ```bash
-  python scripts/visualize_reconstruction.py \
-      -m outputs/24_Clark -s data/24_Clark \
-      --iteration 40000 --split train \
-      --up_axis auto --heading_stride 32 --heading_consecutive 4 \
-      --plot_mask --output outputs/24_Clark/reconstruction_bev.jpg
-  ```
-
----
-
-## Sub-task Benchmarks (QA)
-
-Sub-task evaluations sample short consecutive observation subsequences from existing rollouts to construct single-step reasoning samples (no re-rollout is required). The flow is two-step:
-
-### 1. Collect samples
-
-```bash
-python scripts/collect_subtask_action_samples.py \
-    --results_root outputs \
-    --scenes 24_Clark 28_Garland \
-    --results_dir results \
-    --models qwen3_vl_32b \
-    --cases cases_random \
-    --output eval/subtask_action_samples.json \
-    --min_frames 2 --max_frames 5 --total_samples 1000
-```
-
-Other sub-tasks have analogous scripts: `collect_subtask_distance_samples.py`, `collect_subtask_object_samples.py`, `collect_subtask_localization_samples.py`, `collect_subtask_prediction_samples.py`, `collect_subtask_subgoal_samples.py`.
-
-### 2. Evaluate the VLM on the samples
-
-```bash
-python scripts/eval_subtask_action_vlm.py \
-    --samples_json eval/subtask_action_samples.json \
-    --output_dir outputs_subtask/action \
-    --base_url http://localhost:8002/v1 \
-    --model_name Qwen/Qwen3-VL-32B-Instruct
-```
-
-The matching evaluators are `eval_subtask_{distance,object,localization,prediction,subgoal}_vlm.py`. Each one batches samples by source scene, loads the GS model on demand, renders the required views, queries the VLM, and reports overall and per-scene metrics.
-
----
-
-## VLM Configuration and Prompting
-
-`render_vlm*.py` instantiates `VLMAgent` from a `vlm_config` dictionary. The most important fields are:
-
-```python
-vlm_config = {
-    'api_key': 'xxxx',
-    'base_url': 'http://localhost:8002/v1',
-    'model_name': 'Qwen/Qwen3-VL-32B-Instruct',
-    'temperature': None,
-
-    'history_length': 100,           # Cap on retained history steps
-    'msg_multi_turn': 1,             # Multi-turn messages kept in the prompt
-    'use_guided_decoding': True,     # vLLM regex-guided decoding
-    'use_similarity': False,         # Insert similarity hints into the prompt
-    'use_stitch_image': False,       # Stitch multi-view images into a single image
-    'use_annotate_image': True,      # Add a label bar at the top of each view
-
-    'system_prompt_config': {
-        'use_principles': True,      # Include the Core Principles section
-        'use_thought': True,         # Output a Thought field
-        'use_cot': True,             # Enforce a 5-step structured CoT
-        'use_history': True,         # Include action history + grid
-        'use_grid': True,            # Include the Navigation History Grid
-        'use_verification': False,   # Enable the two-stage verify / correct mode
-    },
-    'observation_config': {
-        'include_front_view': True,
-        'include_left_view':  True,
-        'include_right_view': True,
-        'include_pano':       False,
-        'include_back_view':  False,
-        'include_up_view':    False,
-        'include_down_view':  False,
-        'include_depth':      False,
-    },
+```bibtex
+@article{zheng2026lostoncampus,
+  title     = {Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild},
+  author    = {Zheng, Zehan and Chen, Yanyuan and Li, Deming and Tang, Yutao and Xie, Jianwen and Yuille, Alan and Chen, Jieneng and Peng, Cheng},
+  journal   = {arXiv preprint arXiv:2611.33145},
+  year      = {2026}
 }
 ```
 
-The VLM is required to produce output that strictly matches one of the following schemas (selected by the prompt configuration):
+## Acknowledgements
 
-```text
-{"Thought": "1. Goal Analysis ...", "Action": ["W", "Q", "W"]}      # strict CoT
-{"Thought": "...",                  "Action": ["W", ...]}           # free-form thought
-{"Action": ["W", ...]}                                              # no thought
-```
-
-When verification is enabled, the second-stage call additionally outputs:
-
-```text
-{"Thought": "...", "Decision": "APPROVE|CORRECT", "Action": ["W", ...]}
-```
-
----
-
-## Action Space
-
-The agent has 7 discrete actions:
-
-| Letter | Meaning |
-|---|---|
-| `W` | Move forward (default 1m, subject to collision check) |
-| `S` | Move backward |
-| `A` | Turn left (default 45°) |
-| `D` | Turn right (default 45°) |
-| `Q` | Turn left (default 15°) |
-| `E` | Turn right (default 15°) |
-| `X` | Stop / terminate the episode |
-
-Each VLM call returns at most 5 actions (enforced by the `GUIDED_*_REGEX` patterns). Before execution, a depth-based collision predictor (`determine_collision`) may downgrade an action to a no-op and log the event.
-
----
+This codebase builds on [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting), [2D Gaussian Splatting](https://github.com/hbb1/2d-gaussian-splatting) and [Octree-GS](https://github.com/city-super/Octree-GS). We thank the authors for open-sourcing their work. The rasterizer in [`submodules/diff-surfel-rasterization`](submodules/diff-surfel-rasterization) is distributed under its original [license](submodules/diff-surfel-rasterization/LICENSE.md).

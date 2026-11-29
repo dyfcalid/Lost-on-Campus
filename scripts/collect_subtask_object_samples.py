@@ -39,7 +39,7 @@ Two CLI modes:
             --cases cases_random \
             --output eval/subtask_object_samples.json \
             --base_url http://localhost:8010/v1 \
-            --model_name Qwen/Qwen/Qwen3.5-27B \
+            --model_name Qwen/Qwen3.5-27B \
             --frames_per_sample 5 \
             --window_stride 3 \
             --down_sampling 1 \
@@ -55,7 +55,7 @@ Two CLI modes:
             --output eval/subtask_object_samples.json \
             --iteration 40000 \
             --base_url http://localhost:8010/v1 \
-            --model_name Qwen/Qwen/Qwen3.5-27B
+            --model_name Qwen/Qwen3.5-27B
 """
 
 import os
@@ -2251,7 +2251,7 @@ def main() -> None:
     # API.
     parser.add_argument("--api_key", type=str, default="xxxx")
     parser.add_argument("--base_url", type=str, default="http://localhost:8010/v1")
-    parser.add_argument("--model_name", type=str, default="Qwen/Qwen/Qwen3.5-27B")
+    parser.add_argument("--model_name", type=str, default="Qwen/Qwen3.5-27B")
 
     args = get_combined_args(parser)
 
