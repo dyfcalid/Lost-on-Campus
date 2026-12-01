@@ -17,7 +17,9 @@ Diagnostic QA tests six fundamental Embodied Spatial Reasoning (ESR) capabilitie
   <img src="https://dyfcalid.github.io/Lost-on-Campus/assets/qa_examples.png" width="100%" alt="Diagnostic QA examples for the six ESR capabilities">
 </p>
 
-Pre-collected QA samples are provided in `QA.zip` (see [Dataset](02_dataset.md)). To build your own samples, follow the two steps below.
+The benchmark's 6,000 QA samples are released in `QA.zip` (see [Dataset](02_dataset.md#unpack)), one file per sub-task: `QA/subtask_<sub-task>_samples.json`, each with 1,000 samples drawn from the 15 scenes. Each file is a JSON object `{"samples": [...]}`. A sample stores its scene (`source_scene`, `model_path`, `gaussian_checkpoint`), the camera poses, the answer options and the ground truth. The files contain no images. The evaluators render the views from the scene, so the scene archives are needed as well.
+
+To evaluate on the released samples, go straight to [step 2](#2-evaluate-a-vlm). Step 1 is only needed to build new samples.
 
 ## 1. Collect samples
 
@@ -46,15 +48,17 @@ The other collectors are `collect_subtask_{distance,object,localization,predicti
 
 ## 2. Evaluate a VLM
 
+Run the evaluators from the repository root, since the samples refer to scenes by the relative path `outputs/<scene>`. For example, action grounding on the released samples:
+
 ```bash
 python scripts/eval_subtask_action_vlm.py \
-    --samples_json eval/subtask_action_samples.json \
+    --samples_json QA/subtask_action_samples.json \
     --output_dir outputs_subtask/action \
     --base_url http://localhost:8002/v1 \
     --model_name Qwen/Qwen3-VL-32B-Instruct
 ```
 
-The matching evaluators are `eval_subtask_{distance,object,localization,prediction,subgoal}_vlm.py`. Each one batches samples by source scene, loads the GS model on demand, renders the required views, queries the VLM, and reports overall and per-scene metrics. To evaluate OpenAI or Gemini models, see [Installation](01_installation.md#openai--gemini).
+To evaluate samples collected in step 1, pass that file instead (e.g. `--samples_json eval/subtask_action_samples.json`). The matching evaluators are `eval_subtask_{distance,object,localization,prediction,subgoal}_vlm.py`. Each one batches samples by source scene, loads the GS model on demand, renders the required views, queries the VLM, and reports overall and per-scene metrics. To evaluate OpenAI or Gemini models, see [Installation](01_installation.md#openai--gemini).
 
 ---
 

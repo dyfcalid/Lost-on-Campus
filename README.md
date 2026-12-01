@@ -91,9 +91,9 @@ Then download the scenes, start a VLM server and run the benchmark by following 
 | Guide | Contents |
 |---|---|
 | 📦 [Installation](docs/01_installation.md) | Environment, CUDA extensions, VLM backends (vLLM / OpenAI / Gemini) |
-| 🗺️ [Dataset](docs/02_dataset.md) | Downloading the 15 scenes and the expected `data/` / `outputs/` layout |
+| 🗺️ [Dataset](docs/02_dataset.md) | Downloading the 15 scenes and QA samples, data layout and path options |
 | 🧭 [Closed-loop Navigation](docs/03_navigation.md) | Keypoint sampling → VLM rollout → pose optimization → metrics → visualization |
-| 🧩 [Diagnostic QA](docs/04_diagnostic_qa.md) | Collecting and evaluating the six ESR sub-tasks |
+| 🧩 [Diagnostic QA](docs/04_diagnostic_qa.md) | Evaluating the six ESR sub-tasks on the released samples, and collecting new ones |
 | 🤖 [VLM Agent](docs/05_vlm_agent.md) | Agent configuration, prompting, output schema and action space |
 
 ## 🗂️ Repository Structure
