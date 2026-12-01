@@ -1,7 +1,5 @@
 #! /bin/bash
+set -e
 
-cd submodules/diff-surfel-rasterization
-pip install -e .
-cd ../simple-knn
-pip install -e .
-cd ../../
+pip install --no-build-isolation submodules/diff-surfel-rasterization
+pip install --no-build-isolation submodules/simple-knn

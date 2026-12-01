@@ -20,6 +20,7 @@ class ActionSimulator:
         self.depth_scale = depth_scale
         self.logging_fn = logging_fn
     
+    @torch.no_grad()
     def simulate_action_sequence(self, current_view, action_sequence, 
                                   step_meters=1.0, turn_angle_degrees=15):
         """
@@ -146,6 +147,6 @@ class ActionSimulator:
         rendered_img = Image.fromarray((rendered_np * 255).astype(np.uint8))
         
         depth[depth==0] = 100.
-        depth_np = depth.squeeze().cpu().numpy()
+        depth_np = depth.squeeze().detach().cpu().numpy()
         
         return rendered_img, depth_np

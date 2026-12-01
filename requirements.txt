@@ -1,3 +1,4 @@
+--find-links https://data.pyg.org/whl/torch-2.10.0+cu128.html
 py360convert
 opencv-python
 matplotlib
@@ -10,3 +11,6 @@ einops
 transformers
 openai
 lpips
+imageio
+imageio-ffmpeg
+jaxtyping

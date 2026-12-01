@@ -160,12 +160,13 @@ The script prints the following, both **before** and **after** pose optimization
 python eval/cal_metrics_batch.py \
     --outputs_root outputs \
     --scenes 24_Clark 28_Garland \
-    --models qwen3_vl_32b/cases_random \
+    --models qwen3_vl_32b \
+    --keypoints cases_random \
     --batch_summary_csv outputs/aggregate/batch_summary.csv \
     --average_latex_path outputs/aggregate/batch_average.tex
 ```
 
-It walks `outputs/<scene>/results*/<model>/<keypoint>/` and writes `*_before_opt` and `*_after_opt` CSVs and LaTeX tables.
+It walks `outputs/<scene>/results*/<model>/<keypoint>/` (`--models` filters `<model>`, `--keypoints` filters `<keypoint>`) and writes `*_before_opt` and `*_after_opt` CSVs and LaTeX tables.
 
 ## Visualization
 

@@ -27,7 +27,7 @@ def vis_depth(depth):
        Rescales the values so that depth_min and depth_max map to 0 and 1,
        respectively.
     """
-    import matplotlib.cm as cm
+    import matplotlib
 
     percentile = 99
     eps = 1e-10
@@ -41,7 +41,7 @@ def vis_depth(depth):
     depth, lo, hi = [curve_fn(x) for x in [depth, lo, hi]]
     depth = np.nan_to_num(
             np.clip((depth - np.minimum(lo, hi)) / np.abs(hi - lo), 0, 1))
-    colorized = cm.get_cmap('turbo')(depth)[:, :, :3]
+    colorized = matplotlib.colormaps['turbo'](depth)[:, :, :3]
 
     # return np.uint8(colorized[..., ::-1] * 255)
     return np.uint8(colorized * 255)

@@ -2,7 +2,7 @@
 
 [← Back to README](../README.md)
 
-The reference environment in [`environment.yml`](../environment.yml) uses **Python 3.11**, **PyTorch 2.10** and **CUDA 12.8**. A CUDA-capable GPU is required to build the rasterizer and to render the 3DGS scenes.
+The reference environment in [`environment.yml`](../environment.yml) uses **Python 3.11** and **PyTorch 2.10** built for **CUDA 12.8** (pip wheels from `download.pytorch.org`). A CUDA-capable GPU is required to render the 3DGS scenes, and a CUDA 12.x toolkit (`nvcc` on `PATH` or `CUDA_HOME` set) is required to build the rasterizer.
 
 ## 1. Clone the repository
 
@@ -36,8 +36,8 @@ bash install.sh
 which is equivalent to:
 
 ```bash
-pip install -e submodules/diff-surfel-rasterization
-pip install -e submodules/simple-knn
+pip install --no-build-isolation submodules/diff-surfel-rasterization
+pip install --no-build-isolation submodules/simple-knn
 ```
 
 ## 4. Start a VLM backend
